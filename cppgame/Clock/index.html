@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="..\style.css">
+    <link rel="stylesheet" href="..\..\style.css">
+</head>
+<body>
+    <h1>Clock</h1>
+    <div id="box" style="height:1000px;">
+        <span>#include &lt;chrono&gt; <br>
+#include &lt;thread&gt;<br>
+<br><br>
+class Clock {<br>
+private:<br>
+    using clock = std::chrono::high_resolution_clock;<br>
+    clock::time_point last_time;<br>
+    float fps;<br>
+<br><br>
+public:<br>
+    Clock() : fps(0.0f) {<br>
+        last_time = clock::now();<br>
+    }<br>
+<br><br>
+    // Limit FPS (like pygame.time.Clock.tick)<br>
+    void tick(int target_fps) {<br>
+        auto now = clock::now();<br>
+        std::chrono::duration&lt;float&gt; frame_time = now - last_time;<br>
+<br><br>
+        float target_frame_time = 1.0f / target_fps;<br>
+<br><br>
+        if (frame_time.count() < target_frame_time) {<br>
+            std::this_thread::sleep_for(<br>
+                std::chrono::duration&lt;float&gt;target_frame_time - frame_time.count())<br>
+            );<br>
+        }<br>
+<br><br>
+        auto new_now = clock::now();<br>
+        fps = 1.0f / std::chrono::duration<float>(new_now - last_time).count();<br>
+        last_time = new_now;<br>
+    }<br>
+<br><br>
+    // Time per frame (milliseconds)<br>
+    float get_time() const {<br>
+        return 1000.0f / fps;<br>
+    }<br>
+<br><br>
+    // Current FPS<br>
+    float get_fps() const {<br>
+        return fps;<br>
+    }<br>
+};<br>
+</span>
+    </div>
+</body>
+</html>
